@@ -24,10 +24,12 @@ body {
     color: var(--ink);
     background: var(--paper);
     line-height: 1.75;
-    font-feature-settings: "palt";
     -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; display: block; }
+
+/* Proportional kana and punctuation for large text only; body text keeps full-width punctuation spacing. */
+h1, h2, h3, .btn, .pill, .tag, .nav-link, .brand { font-feature-settings: "palt"; }
 
 /* Line breaking: avoid a lone character on the last line. */
 p, li, dd, td { text-wrap: pretty; }
