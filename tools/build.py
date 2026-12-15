@@ -7,6 +7,7 @@ Each page keeps its own content; the shared parts live between marker comments:
     <!-- @footer --> ... <!-- /@footer -->
 Run after editing any page or APPS below:  python3 tools/build.py
 """
+import hashlib
 import re
 from pathlib import Path
 
@@ -32,6 +33,17 @@ LANG_BOOT = (
 )
 
 
+# Inlined so that a stale cached stylesheet can never show both languages at once.
+LANG_STYLE = (
+    '<style>html[data-lang="ja"] [data-l="en"],html[data-lang="en"] [data-l="ja"]{display:none!important}</style>'
+)
+
+
+def version(name: str) -> str:
+    """Short content hash, appended to CSS/JS URLs so browsers fetch the new file after a change."""
+    return hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:8]
+
+
 def head(p: str, noindex: bool = False) -> str:
     robots = '\n    <meta name="robots" content="noindex">' if noindex else ""
     return f"""<!-- @head -->{robots}
@@ -41,8 +53,9 @@ def head(p: str, noindex: bool = False) -> str:
     <meta name="theme-color" content="#ffffff">
     <link rel="icon" type="image/svg+xml" href="{p}favicon.svg">
     <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
-    <link rel="stylesheet" href="{p}styles.css">
     {LANG_BOOT}
+    {LANG_STYLE}
+    <link rel="stylesheet" href="{p}styles.css?v={version("styles.css")}">
     <!-- /@head -->"""
 
 
@@ -136,6 +149,8 @@ def main() -> None:
         html = replace_block(html, "head", head(prefix, noindex=hidden))
         html = replace_block(html, "header", header(prefix))
         html = replace_block(html, "footer", footer(prefix))
+        html = re.sub(r'<script src="((?:\.\./)*)script\.js[^"]*"></script>',
+                      lambda m: f'<script src="{m.group(1)}script.js?v={version("script.js")}"></script>', html)
         page.write_text(html, encoding="utf-8")
         if not hidden:
             path = "/" + str(rel).replace("index.html", "")
