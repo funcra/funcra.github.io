@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Write the JSON-LD structured data (schema.org) into the home, about and app pages.
+
+App facts live in `pages` below; the FAQ is read from the Japanese part of about.html.
+Run from the repository root after changing them:  python3 tools/structured_data.py
+"""
+import json,pathlib,re
+SITE="https://www.funcra.app"
+org={"@type":"Organization","@id":SITE+"/#org","name":"Funcra","alternateName":"Funcra Tech","url":SITE+"/",
+     "logo":SITE+"/apple-touch-icon.png","email":"query@funcra.app",
+     "description":"日本でiPhone・iPadアプリをつくっている小さな開発元。公開中のアプリは無料・広告なしで、データは端末の中に保存されます。"}
+def app(name,alt,url,desc,cat,os_,langs,store,slug,feats):
+    return {"@context":"https://schema.org","@type":"MobileApplication","name":name,"alternateName":alt,"url":url,
+      "description":desc,"applicationCategory":cat,"operatingSystem":os_,"inLanguage":langs,
+      "image":f"{SITE}/assets/apps/{slug}/icon.png",
+      "screenshot":[f"{SITE}/assets/apps/{slug}/{f}" for f in sorted(p.name for p in pathlib.Path(f'assets/apps/{slug}').glob('0*.jpg'))],
+      "installUrl":store,"downloadUrl":store,"featureList":feats,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},
+      "author":{"@id":SITE+"/#org"},"publisher":org}
+pages={
+'index.html':{"@context":"https://schema.org","@graph":[org,{"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Funcra","inLanguage":["ja","en"],"publisher":{"@id":SITE+"/#org"}}]},
+'pitasho/index.html':app("ピタ証",["PitaSho","ピタ証 - 証明写真 パスポート・免許証"],SITE+"/pitasho/",
+  "パスポート・マイナンバーカード・運転免許証・在留カード・履歴書・米国ビザ・中国ビザの証明写真を、iPhoneやiPadで撮るだけで規格どおりに仕上げる無料アプリ。背景の置き換え、サイズ合わせ、コンビニでプリントできるL判の画像づくりまで、すべて端末の中で行い、写真はインターネットに送信しません。広告なし、登録なし。",
+  "PhotographyApplication","iOS 17.0 以降（iPhone・iPad）",["ja","en","zh-Hans","zh-Hant"],"https://apps.apple.com/jp/app/id6835359271","pitasho",
+  ["顔の位置・大きさ・傾きのリアルタイム案内と音声ガイド","背景を白・薄い青・薄いグレーなどに自動で置き換え","各規格に合わせた自動切り抜きと mm 単位の規格チェック","コンビニでプリントできるL判の画像（切り取り線・方眼・確認用の目盛りつき）","AirPrint で実寸印刷","オンライン申請用の画像の保存（マイナンバーカードの申請条件チェック）","インターネット通信なし・広告なし・登録なし"]),
+'wayleaf/index.html':app("あしあとの栞",["Wayleaf","あしあとの栞 - 移動の記録・ルートログ"],SITE+"/wayleaf/",
+  "バイク・車・徒歩の移動を記録して、通った道と立ち寄った場所を地図で振り返れる無料のiPhoneアプリ。停車地点の自動検出と地名付け、速度で色分けした道のり、標高グラフ、今月・今年の距離の振り返りに対応。記録はiPhoneの中にだけ保存され、開発者のサーバーには送信されません。広告なし、登録なし。",
+  "TravelApplication","iOS 18.0 以降（iPhone）",["ja","en"],"https://apps.apple.com/jp/app/id6837157970","wayleaf",
+  ["ボタンひとつで記録、画面を消しても記録を継続","ロック画面とダイナミックアイランドに経過時間と距離を表示","停車地点の自動検出と地名付け","速度で色分けした道のりと標高グラフ","今月・今年の距離と回数の振り返り、ハイライト","終え忘れのお知らせ","プライバシーゾーン、GPX・JSON の書き出しと JSON からの復元","ショートカット・アクションボタン対応"]),
+}
+# FAQ from about.html (Japanese)
+a=pathlib.Path('about.html').read_text()
+ja=a[a.index('<div data-l="ja">'):a.index('<div data-l="en">')]
+faq=[]
+for m in re.finditer(r'<h4>Q\. (.*?)</h4>(.*?)(?=<h4>|<h2>)',ja,re.S):
+    ans=' '.join(re.sub(r'<[^>]+>','',p).strip() for p in re.findall(r'<p>(.*?)</p>',m.group(2),re.S))
+    faq.append({"@type":"Question","name":m.group(1),"acceptedAnswer":{"@type":"Answer","text":ans}})
+pages['about.html']={"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ja","mainEntity":faq,"publisher":{"@id":SITE+"/#org"}}
+for f,data in pages.items():
+    p=pathlib.Path(f); s=p.read_text()
+    s=re.sub(r'\n\s*<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
+    block='\n    <script type="application/ld+json">\n'+json.dumps(data,ensure_ascii=False,indent=2).replace('\n','\n    ')+'\n    </script>'
+    s=s.replace('\n</head>',block+'\n</head>',1)
+    p.write_text(s)
+print(len(faq),'faq items')

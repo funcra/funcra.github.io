@@ -7,8 +7,11 @@ Each page keeps its own content; the shared parts live between marker comments:
     <!-- @footer --> ... <!-- /@footer -->
 Run after editing any page or APPS below:  python3 tools/build.py
 """
+import datetime
 import hashlib
+import html as htmllib
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,8 +47,9 @@ def version(name: str) -> str:
     return hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:8]
 
 
-def head(p: str, noindex: bool = False) -> str:
+def head(p: str, noindex: bool, url: str, title: str, desc: str, image: str) -> str:
     robots = '\n    <meta name="robots" content="noindex">' if noindex else ""
+    e = lambda v: htmllib.escape(v, quote=True)
     return f"""<!-- @head -->{robots}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -56,6 +60,18 @@ def head(p: str, noindex: bool = False) -> str:
     {LANG_BOOT}
     {LANG_STYLE}
     <link rel="stylesheet" href="{p}styles.css?v={version("styles.css")}">
+    <link rel="canonical" href="{url}">
+    <meta property="og:site_name" content="Funcra">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:url" content="{url}">
+    <meta property="og:title" content="{e(title)}">
+    <meta property="og:description" content="{e(desc)}">
+    <meta property="og:image" content="{image}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <!-- /@head -->"""
 
 
@@ -139,6 +155,26 @@ def replace_block(html: str, name: str, block: str) -> str:
     return pat.sub(lambda _: block, html, count=1)
 
 
+# Page-level tags that the shared head now writes; removed from pages so they are not duplicated.
+GENERATED_TAGS = re.compile(r'\n[ \t]*<(link rel="canonical"|meta property="og:|meta name="twitter:)[^>]*>')
+
+
+def page_url(rel: Path) -> str:
+    return SITE + "/" + str(rel).replace("index.html", "")
+
+
+def last_modified(page: Path) -> str:
+    """Date of the last commit that touched the page; today if it has uncommitted changes."""
+    today = datetime.date.today().isoformat()
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", str(page)], cwd=ROOT,
+                           capture_output=True, text=True).stdout.strip()
+    if dirty:
+        return today
+    out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(page)], cwd=ROOT,
+                         capture_output=True, text=True).stdout.strip()
+    return out or today
+
+
 def main() -> None:
     pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts and "tools" not in p.parts)
     urls = []
@@ -147,18 +183,26 @@ def main() -> None:
         prefix = "../" * (len(rel.parts) - 1)
         html = migrate(page.read_text(encoding="utf-8"))
         hidden = rel.parts[0] in HIDDEN_DIRS
-        html = replace_block(html, "head", head(prefix, noindex=hidden))
+        title = re.search(r"<title>(.*?)</title>", html, re.S).group(1).strip()
+        found = re.search(r'<meta name="description" content="([^"]*)"', html)
+        if not found:
+            raise SystemExit(f"{rel}: missing meta description")
+        desc = htmllib.unescape(found.group(1))
+        app_og = ROOT / "assets" / "apps" / rel.parts[0] / "og.png"
+        image = f"{SITE}/assets/apps/{rel.parts[0]}/og.png" if len(rel.parts) > 1 and app_og.exists() else f"{SITE}/assets/og.png"
+        html = GENERATED_TAGS.sub("", html)
+        html = replace_block(html, "head", head(prefix, hidden, page_url(rel), htmllib.unescape(title), desc, image))
         html = replace_block(html, "header", header(prefix))
         html = replace_block(html, "footer", footer(prefix))
         html = re.sub(r'<script src="((?:\.\./)*)script\.js[^"]*"></script>',
                       lambda m: f'<script src="{m.group(1)}script.js?v={version("script.js")}"></script>', html)
-        page.write_text(html, encoding="utf-8")
+        if html != page.read_text(encoding="utf-8"):
+            page.write_text(html, encoding="utf-8")
         if not hidden:
-            path = "/" + str(rel).replace("index.html", "")
-            urls.append(SITE + path)
+            urls.append((page_url(rel), last_modified(page)))
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sitemap += [f"  <url><loc>{u}</loc></url>" for u in urls]
+    sitemap += [f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls]
     sitemap.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
     print(f"built {len(pages)} pages, {len(urls)} in sitemap")

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><style>
+html,body{margin:0;width:1200px;height:630px;font-family:-apple-system,"Hiragino Sans",sans-serif;color:#1c2333}
+body{display:flex;align-items:center;gap:64px;padding:0 96px;box-sizing:border-box;background:#f6f5f1}
+img{width:260px;height:260px;border-radius:58px;box-shadow:0 12px 40px rgba(31,42,68,.18)}
+h1{font-size:76px;margin:0;line-height:1.2}
+.en{font-size:30px;color:#7b8394;font-weight:600;margin-top:6px}
+.catch{font-size:38px;font-weight:600;margin-top:30px;line-height:1.5}
+.by{position:absolute;right:56px;bottom:40px;font-size:26px;font-weight:700;color:#4a5263;display:flex;align-items:center;gap:12px}
+.by img{width:40px;height:40px;border-radius:9px;box-shadow:none}
+</style></head><body>
+<img id="icon"><div><h1 id="name"></h1><div class="en" id="en"></div><div class="catch" id="catch"></div></div>
+<div class="by"><img src="../../favicon.svg">Funcra</div>
+<script>
+var q=new URLSearchParams(location.search);
+var $=function(id){return document.getElementById(id)};$('icon').src=q.get('icon');$('name').textContent=q.get('name');$('en').textContent=q.get('en');$('catch').innerHTML=q.get('catch');
+if(q.get('site')){document.querySelector('.by').remove();$('icon').style.borderRadius='58px'}
+</script></body></html>
