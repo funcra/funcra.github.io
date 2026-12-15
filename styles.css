@@ -231,6 +231,7 @@ html[data-lang="en"] .lang-switch [data-set="en"] { background: var(--ink); colo
 .content-section { padding: 56px 0 80px; }
 .content-container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
 .content-section h2 { font-size: 1.5rem; margin: 8px 0 18px; line-height: 1.4; }
+.content-section p + h2, .content-section ol + h2, .content-section ul + h2 { margin-top: 56px; }
 .content-section h3 { font-size: 1.15rem; margin: 36px 0 12px; padding-top: 4px; }
 .content-section h4 { font-size: 1rem; margin: 24px 0 6px; }
 .content-section p { color: var(--ink-2); margin-bottom: 12px; }
