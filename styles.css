@@ -200,6 +200,8 @@ html[data-lang="en"] .lang-switch [data-set="en"] { background: var(--ink); colo
 .privacy-band h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.4; }
 .privacy-band p.sub { color: rgba(255,255,255,.75); margin-top: 10px; }
 .privacy-band ul { list-style: none; }
+.privacy-band .story-link { margin-top: 18px; }
+.privacy-band .story-link a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 .privacy-band li { padding: 10px 0 10px 30px; position: relative; border-bottom: 1px solid rgba(255,255,255,.12); }
 .privacy-band li:last-child { border-bottom: 0; }
 .privacy-band li::before { content: "✓"; position: absolute; left: 2px; top: 10px; color: #8fd3a8; font-weight: 700; }

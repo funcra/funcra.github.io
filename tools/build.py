@@ -71,7 +71,7 @@ def header(p: str) -> str:
             <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
             <ul class="nav-menu">
                 <li><a class="nav-link" href="{p}index.html#apps">{t("アプリ", "Apps")}</a></li>
-                <li><a class="nav-link" href="{p}index.html#about">{t("Funcraについて", "About")}</a></li>
+                <li><a class="nav-link" href="{p}about.html">{t("私たちの想い", "Our story")}</a></li>
                 <li><a class="nav-link" href="{p}contact.html">{t("お問い合わせ", "Contact")}</a></li>
                 <li class="lang-item"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-set="ja">日本語</button><button type="button" data-set="en">EN</button></div></li>
             </ul>
@@ -101,6 +101,7 @@ def footer(p: str) -> str:
                 <div>
                     <h4>Funcra</h4>
                     <ul>
+                        <li><a href="{p}about.html">{t("私たちの想い", "Our story")}</a></li>
                         <li><a href="{p}contact.html">{t("お問い合わせ", "Contact")}</a></li>
                         <li><a href="{p}privacy.html">{t("プライバシーポリシー", "Privacy Policy")}</a></li>
                         <li><a href="{p}terms.html">{t("利用規約", "Terms of Service")}</a></li>
