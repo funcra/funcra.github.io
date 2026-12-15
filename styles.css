@@ -28,6 +28,11 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; display: block; }
+
+/* Line breaking: avoid a lone character on the last line. */
+p, li, dd, td { text-wrap: pretty; }
+h1, h2, h3, .about p, .section-head p, .hero .lead, .app-hero .catch, .app-catch,
+.page-subtitle, .note, .cta p, .privacy-band p { text-wrap: balance; word-break: auto-phrase; }
 a { color: var(--accent); }
 
 /* Language switching */
