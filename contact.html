@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('funcra-lang')}catch(e){}if(l!=='en'){l='ja'}d.setAttribute('data-lang',l);d.classList.add('js')})();</script>
     <style>html[data-lang="ja"] [data-l="en"],html[data-lang="en"] [data-l="ja"]{display:none!important}</style>
-    <link rel="stylesheet" href="styles.css?v=7912d3a7">
+    <link rel="stylesheet" href="styles.css?v=7227ea68">
     <!-- /@head -->
     <title>お問い合わせ | Funcra</title>
     <meta name="description" content="Funcraのアプリに関するご意見・ご質問・不具合のご報告はこちらから。">
@@ -41,8 +41,8 @@
 
         <section class="content-section">
             <div class="container">
-                <div class="contact-form-container" style="max-width: 600px; margin: 0 auto;">
-                    <p style="text-align:center;margin-bottom:2rem;color:var(--ink-2)"><span data-l="ja">不具合のご報告には、アプリ名・バージョン・端末の機種を添えてください。メール（<a href="mailto:query@funcra.app">query@funcra.app</a>）でも受け付けています。</span><span data-l="en">For bug reports, please include the app name, version and device model. You can also email <a href="mailto:query@funcra.app">query@funcra.app</a>.</span></p>
+                <div class="form-wrap">
+                    <p class="form-lead"><span data-l="ja">不具合のご報告には、アプリ名・バージョン・端末の機種を添えてください。メール（<a href="mailto:query@funcra.app">query@funcra.app</a>）でも受け付けています。</span><span data-l="en">For bug reports, please include the app name, version and device model. You can also email <a href="mailto:query@funcra.app">query@funcra.app</a>.</span></p>
                     <form id="contactForm" class="contact-form" action="https://formspree.io/f/xjkejvzy" method="POST">
                         <div class="form-group">
                             <label for="name"><span data-l="ja">お名前 *</span><span data-l="en">Name *</span></label>
@@ -70,7 +70,7 @@
                         </div>
                         
                         <!-- Honeypot field - hidden from users but visible to bots -->
-                        <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+                        <div class="hp" aria-hidden="true">
                             <label for="website">Website (leave blank):</label>
                             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                         </div>
