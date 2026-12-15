@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
 
-# Block all search engines from indexing this site
-# This site is for business purposes only and should not appear in search results
+Sitemap: https://www.funcra.app/sitemap.xml

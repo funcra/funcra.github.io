@@ -1,173 +1,206 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja" data-lang="ja">
 <head>
+    <!-- @head -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Funcra Tech - Professional App Development Services</title>
-    <meta name="description" content="Funcra Tech specializes in developing utility and web service applications for iOS, Android, and Amazon AppStore platforms">
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-    <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-    <meta http-equiv="X-Robots-Tag" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-    <meta name="referrer" content="no-referrer">
     <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#ffffff">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('funcra-lang')}catch(e){}if(l!=='en'){l='ja'}d.setAttribute('data-lang',l);d.classList.add('js')})();</script>
+    <!-- /@head -->
+    <title>Funcra — 毎日に役立つ、小さなアプリ</title>
+    <meta name="description" content="Funcraは日本でiPhone・iPadアプリをつくっています。証明写真アプリ「ピタ証」、移動の記録アプリ「あしあとの栞」。すべての機能が無料、広告なし、データは端末の中に。">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Funcra — 毎日に役立つ、小さなアプリ">
+    <meta property="og:description" content="すべての機能が無料、広告なし、データは端末の中に。">
+    <meta property="og:url" content="https://www.funcra.app/">
+    <link rel="canonical" href="https://www.funcra.app/">
 </head>
 <body>
+    <!-- @header -->
     <header class="header">
-        <nav class="nav">
-            <div class="nav-container">
-                <div class="nav-logo">
-                    <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
-                        <img src="logo-icon.svg" alt="Funcra Tech Logo" style="height: 32px; width: 32px; margin-right: 8px;">
-                        <h1 style="margin: 0; color: #1f2937;">Funcra Tech</h1>
-                    </a>
-                </div>
-                <ul class="nav-menu">
-                    <li class="nav-item">
-                        <a href="#home" class="nav-link">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#services" class="nav-link">Services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#about" class="nav-link">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="contact.html" class="nav-link">Contact</a>
-                    </li>
-                </ul>
-                <div class="hamburger">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </div>
-            </div>
+        <nav class="nav-container">
+            <a class="brand" href="index.html"><img src="favicon.svg" alt=""><span>Funcra</span></a>
+            <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="index.html#apps"><span data-l="ja">アプリ</span><span data-l="en">Apps</span></a></li>
+                <li><a class="nav-link" href="index.html#about"><span data-l="ja">Funcraについて</span><span data-l="en">About</span></a></li>
+                <li><a class="nav-link" href="contact.html"><span data-l="ja">お問い合わせ</span><span data-l="en">Contact</span></a></li>
+                <li class="lang-item"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-set="ja">日本語</button><button type="button" data-set="en">EN</button></div></li>
+            </ul>
         </nav>
     </header>
+    <!-- /@header -->
 
     <main>
-        <section id="home" class="hero">
-            <div class="hero-container">
-                <div class="hero-content">
-                    <h1 class="hero-title">Professional App Development Services</h1>
-                    <p class="hero-subtitle">Funcra Tech specializes in creating innovative utility and web service applications for modern mobile platforms</p>
-                    <div class="hero-buttons">
-                        <a href="#services" class="btn btn-primary">Our Services</a>
-                        <a href="contact.html" class="btn btn-secondary">Get In Touch</a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <div class="app-mockup">
-                        <div class="phone-screen">
-                            <div class="app-icon">📱</div>
-                            <h3>Utility Apps</h3>
-                            <p>Streamline your workflow</p>
-                        </div>
-                    </div>
+        <section class="hero">
+            <div class="container">
+                <p class="eyebrow">Funcra Apps</p>
+                <h1>
+                    <span data-l="ja"><span class="nb">毎日の</span><span class="nb">「ちょっと困った」を、</span><br><span class="nb">やさしく解決する</span><span class="nb">アプリ。</span></span>
+                    <span data-l="en">Small apps<br>for everyday moments.</span>
+                </h1>
+                <p class="lead">
+                    <span data-l="ja">Funcraは日本でiPhone・iPadのアプリをつくっています。どのアプリも、すべての機能が無料。広告も登録もありません。あなたのデータは、あなたの端末の中に。</span>
+                    <span data-l="en">Funcra makes iPhone and iPad apps in Japan. Every feature of every app is free — no ads, no sign-up. Your data stays on your device.</span>
+                </p>
+                <div class="pill-row">
+                    <span class="pill"><span data-l="ja">すべての機能が無料</span><span data-l="en">Every feature free</span></span>
+                    <span class="pill"><span data-l="ja">広告なし</span><span data-l="en">No ads</span></span>
+                    <span class="pill"><span data-l="ja">登録不要</span><span data-l="en">No account</span></span>
+                    <span class="pill"><span data-l="ja">データは端末の中に</span><span data-l="en">Data stays on device</span></span>
                 </div>
             </div>
         </section>
 
-        <section id="services" class="services">
+        <section id="apps" class="section alt">
             <div class="container">
-                <h2 class="section-title">Our Services</h2>
-                <div class="services-grid">
-                    <div class="service-card">
-                        <div class="service-icon">🛠️</div>
-                        <h3>Utility Applications</h3>
-                        <p>Develop productivity tools and utility apps that help users accomplish tasks more efficiently on their mobile devices.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon">🌐</div>
-                        <h3>Web Services</h3>
-                        <p>Create web-based services and APIs that power modern applications and provide seamless user experiences.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon">📱</div>
-                        <h3>Cross-Platform Development</h3>
-                        <p>Build applications for iOS, Android, and Amazon AppStore with consistent functionality and design.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon">💳</div>
-                        <h3>Payment Integration</h3>
-                        <p>Implement secure payment processing for both free and premium applications using industry-standard solutions.</p>
-                    </div>
+                <div class="section-head">
+                    <h2><span data-l="ja">アプリ</span><span data-l="en">Our apps</span></h2>
+                    <p><span data-l="ja">App Storeで公開中のアプリです。</span><span data-l="en">Available now on the App Store.</span></p>
                 </div>
-            </div>
-        </section>
 
-        <section id="about" class="about">
-            <div class="container">
-                <div class="about-content">
-                    <div class="about-text">
-                        <h2 class="section-title">About Funcra Tech</h2>
-                        <p>Funcra Tech is a development team based in Japan, dedicated to developing innovative mobile applications and web services. We focus on creating utility and web service applications that provide real value to users across multiple platforms.</p>
-                        <p>Our team combines technical expertise with user-centered design principles to deliver applications that are not only functional but also intuitive and engaging. We believe in the power of technology to solve everyday problems and enhance productivity.</p>
-                        <div class="about-features">
-                            <div class="feature">
-                                <span class="feature-icon">✅</span>
-                                <span>App Store Approved</span>
+                <div class="app-list">
+                    <!-- App card: ピタ証 / PitaSho -->
+                    <article class="app-card reveal">
+                        <div>
+                            <div class="app-id">
+                                <img class="app-icon" src="assets/apps/pitasho/icon.png" alt="ピタ証のアイコン">
+                                <div>
+                                    <h3>ピタ証</h3>
+                                    <p class="app-en">PitaSho</p>
+                                </div>
                             </div>
-                            <div class="feature">
-                                <span class="feature-icon">✅</span>
-                                <span>Secure Payment Processing</span>
+                            <p class="app-catch"><span data-l="ja">証明写真を、自撮りで規格どおりに。</span><span data-l="en">ID photos from a selfie, to the official standard.</span></p>
+                            <p class="app-desc">
+                                <span data-l="ja">パスポート・マイナンバーカード・運転免許証・在留カード・履歴書の証明写真を、iPhoneやiPadで撮るだけ。背景・サイズ・位置を自動で整え、コンビニでL判にプリントできる画像まで作れます。</span>
+                                <span data-l="en">Passport, My Number Card, driver's license, Residence Card or résumé — just take a photo with your iPhone or iPad. Background, size and position are set automatically, and you get an L-size image to print at a convenience store.</span>
+                            </p>
+                            <div class="tags">
+                                <span class="tag">iPhone・iPad</span>
+                                <span class="tag"><span data-l="ja">iOS 17以降</span><span data-l="en">iOS 17+</span></span>
+                                <span class="tag">日本語 / English / 中文</span>
+                            </div>
+                            <div class="actions">
+                                <a class="btn btn-ghost" href="pitasho/"><span data-l="ja">詳しく見る</span><span data-l="en">Learn more</span> →</a>
+                                <a class="btn btn-store" href="https://apps.apple.com/jp/app/id6835359271" target="_blank" rel="noopener"><span class="store-text"><small data-l="ja">App Storeで</small><small data-l="en">Download on the</small><span data-l="ja">ダウンロード</span><span data-l="en">App Store</span></span></a>
                             </div>
                         </div>
+                        <div class="shots">
+                            <img class="phone" src="assets/apps/pitasho/03_photo.jpg" alt="規格どおりに仕上がった証明写真" loading="lazy">
+                            <img class="phone" src="assets/apps/pitasho/04_sheet.jpg" alt="コンビニでプリントできるL判の画像" loading="lazy">
+                        </div>
+                    </article>
+
+                    <!-- App card: あしあとの栞 / Wayleaf -->
+                    <article class="app-card reveal">
+                        <div>
+                            <div class="app-id">
+                                <img class="app-icon" src="assets/apps/wayleaf/icon.png" alt="あしあとの栞のアイコン">
+                                <div>
+                                    <h3>あしあとの栞</h3>
+                                    <p class="app-en">Wayleaf</p>
+                                </div>
+                            </div>
+                            <p class="app-catch"><span data-l="ja">走った道と立ち寄った場所を、地図に残す。</span><span data-l="en">Keep the roads you took and the places you stopped.</span></p>
+                            <p class="app-desc">
+                                <span data-l="ja">バイク・車・徒歩の移動を記録して、通った道のりや立ち寄った場所をあとから地図で振り返れます。止まった場所の地名やタイトル付けも自動。今月・今年の走行距離も一目でわかります。</span>
+                                <span data-l="en">Record trips by motorcycle, car or on foot, then look back at your route and stops on a map. Stops are found and named automatically, and you can see how far you went this month and this year.</span>
+                            </p>
+                            <div class="tags">
+                                <span class="tag">iPhone</span>
+                                <span class="tag"><span data-l="ja">iOS 18以降</span><span data-l="en">iOS 18+</span></span>
+                                <span class="tag">日本語 / English</span>
+                            </div>
+                            <div class="actions">
+                                <a class="btn btn-ghost" href="wayleaf/"><span data-l="ja">詳しく見る</span><span data-l="en">Learn more</span> →</a>
+                                <a class="btn btn-store" href="https://apps.apple.com/jp/app/id6837157970" target="_blank" rel="noopener"><span class="store-text"><small data-l="ja">App Storeで</small><small data-l="en">Download on the</small><span data-l="ja">ダウンロード</span><span data-l="en">App Store</span></span></a>
+                            </div>
+                        </div>
+                        <div class="shots">
+                            <img class="phone" src="assets/apps/wayleaf/04_awaji.jpg" alt="速度で色分けされた道のりの地図" loading="lazy">
+                            <img class="phone" src="assets/apps/wayleaf/03_review.jpg" alt="今年の距離と回数の振り返り" loading="lazy">
+                        </div>
+                    </article>
+                </div>
+
+                <p class="note" style="margin-top:32px"><span data-l="ja">新しいアプリは、公開しだいここでご紹介します。</span><span data-l="en">New apps will appear here as soon as they are released.</span></p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2><span data-l="ja">Funcraのアプリづくり</span><span data-l="en">How we make apps</span></h2>
+                </div>
+                <div class="principles">
+                    <div class="principle reveal" style="background:var(--paper-2)">
+                        <p class="num">01</p>
+                        <h3><span data-l="ja">すべての機能を無料で</span><span data-l="en">Every feature, free</span></h3>
+                        <p><span data-l="ja">誰でも気軽に使える、公共の道具のようなアプリを目指しています。有料版や機能の制限はありません。アプリ内の「応援」は任意で、機能は変わりません。</span><span data-l="en">We want our apps to work like public tools that anyone can use. There is no paid tier and nothing is locked. Tips in the app are optional and change nothing.</span></p>
+                    </div>
+                    <div class="principle reveal" style="background:var(--paper-2)">
+                        <p class="num">02</p>
+                        <h3><span data-l="ja">広告なし・登録なし</span><span data-l="en">No ads, no account</span></h3>
+                        <p><span data-l="ja">広告もアカウント登録もありません。開いたら、すぐに使えます。</span><span data-l="en">No ads and no sign-up. Open the app and get started.</span></p>
+                    </div>
+                    <div class="principle reveal" style="background:var(--paper-2)">
+                        <p class="num">03</p>
+                        <h3><span data-l="ja">データは端末の中に</span><span data-l="en">Your data stays with you</span></h3>
+                        <p><span data-l="ja">写真や記録は、端末の中で処理・保存します。私たちのサーバーに集めることはありません。</span><span data-l="en">Photos and records are processed and stored on your device. We never collect them on our servers.</span></p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="platforms">
+        <section id="about" class="section alt">
             <div class="container">
-                <h2 class="section-title">Available On</h2>
-                <div class="platforms-grid">
-                    <div class="platform-item">
-                        <div class="platform-icon">🍎</div>
-                        <h3>App Store</h3>
-                        <p>iOS Applications</p>
-                    </div>
-                    <div class="platform-item">
-                        <div class="platform-icon">🤖</div>
-                        <h3>Google Play</h3>
-                        <p>Android Applications</p>
-                    </div>
-                    <div class="platform-item">
-                        <div class="platform-icon">📦</div>
-                        <h3>Amazon AppStore</h3>
-                        <p>Cross-Platform Apps</p>
+                <div class="section-head">
+                    <h2><span data-l="ja">Funcraについて</span><span data-l="en">About Funcra</span></h2>
+                </div>
+                <div class="about">
+                    <p><span data-l="ja">Funcraは日本を拠点とする小さな開発チームです。身の回りの「あったら便利」を形にして、長く安心して使えるアプリを届けることを大切にしています。</span><span data-l="en">Funcra is a small development team based in Japan. We turn everyday "it would be nice if…" moments into apps you can rely on for years.</span></p>
+                    <p><span data-l="ja">ご意見・ご要望はいつでもお寄せください。いただいた声をもとに、改善を続けています。</span><span data-l="en">We'd love to hear from you. Your feedback shapes every update.</span></p>
+                    <div class="actions">
+                        <a class="btn btn-ghost" href="contact.html"><span data-l="ja">お問い合わせ</span><span data-l="en">Contact us</span></a>
+                        <a class="btn btn-ghost" href="mailto:query@funcra.app">query@funcra.app</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
+    <!-- @footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section footer-brand">
-                    <h3>Funcra Tech</h3>
-                    <p>Professional app development services for modern platforms. Based in Japan.</p>
+            <div class="footer-grid">
+                <div>
+                    <a class="brand" href="index.html"><img src="favicon.svg" alt=""><span>Funcra</span></a>
+                    <p><span data-l="ja">日本で、毎日に役立つ小さなアプリをつくっています。</span><span data-l="en">Small, useful apps, made in Japan.</span></p>
                 </div>
-                <div class="footer-section footer-links">
-                    <h4>Links</h4>
+                <div>
+                    <h4><span data-l="ja">アプリ</span><span data-l="en">Apps</span></h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                        <li><a href="privacy.html">Privacy Policy</a></li>
-                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="pitasho/"><span data-l="ja">ピタ証</span><span data-l="en">PitaSho</span></a></li>
+                        <li><a href="wayleaf/"><span data-l="ja">あしあとの栞</span><span data-l="en">Wayleaf</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Funcra</h4>
+                    <ul>
+                        <li><a href="contact.html"><span data-l="ja">お問い合わせ</span><span data-l="en">Contact</span></a></li>
+                        <li><a href="privacy.html"><span data-l="ja">プライバシーポリシー</span><span data-l="en">Privacy Policy</span></a></li>
+                        <li><a href="terms.html"><span data-l="ja">利用規約</span><span data-l="en">Terms of Service</span></a></li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025–2026 Funcra Tech. All rights reserved.</p>
-            </div>
+            <p class="footer-bottom">&copy; 2025–<span data-year>2026</span> Funcra Tech</p>
         </div>
     </footer>
+    <!-- /@footer -->
 
     <script src="script.js"></script>
 </body>

@@ -1,74 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja" data-lang="ja">
 <head>
+    <!-- @head -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - Funcra Tech</title>
-    <meta name="description" content="Get in touch with Funcra Tech for app development services and support.">
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-    <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-    <meta http-equiv="X-Robots-Tag" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-    <meta name="referrer" content="no-referrer">
     <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#ffffff">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('funcra-lang')}catch(e){}if(l!=='en'){l='ja'}d.setAttribute('data-lang',l);d.classList.add('js')})();</script>
+    <!-- /@head -->
+    <title>お問い合わせ | Funcra</title>
+    <meta name="description" content="Funcraのアプリに関するご意見・ご質問・不具合のご報告はこちらから。">
 </head>
 <body>
+    <!-- @header -->
     <header class="header">
-        <nav class="nav">
-            <div class="nav-container">
-                <div class="nav-logo">
-                    <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
-                        <img src="logo-icon.svg" alt="Funcra Tech Logo" style="height: 32px; width: 32px; margin-right: 8px;">
-                        <h1 style="margin: 0; color: #1f2937;">Funcra Tech</h1>
-                    </a>
-                </div>
-                <ul class="nav-menu">
-                    <li class="nav-item">
-                        <a href="index.html" class="nav-link">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.html#services" class="nav-link">Services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.html#about" class="nav-link">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="contact.html" class="nav-link">Contact</a>
-                    </li>
-                </ul>
-                <div class="hamburger">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </div>
-            </div>
+        <nav class="nav-container">
+            <a class="brand" href="index.html"><img src="favicon.svg" alt=""><span>Funcra</span></a>
+            <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="index.html#apps"><span data-l="ja">アプリ</span><span data-l="en">Apps</span></a></li>
+                <li><a class="nav-link" href="index.html#about"><span data-l="ja">Funcraについて</span><span data-l="en">About</span></a></li>
+                <li><a class="nav-link" href="contact.html"><span data-l="ja">お問い合わせ</span><span data-l="en">Contact</span></a></li>
+                <li class="lang-item"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-set="ja">日本語</button><button type="button" data-set="en">EN</button></div></li>
+            </ul>
         </nav>
     </header>
+    <!-- /@header -->
 
     <main>
         <section class="page-header">
             <div class="container">
-                <h1 class="page-title">Contact Us</h1>
-                <p class="page-subtitle">Get in touch with our team for inquiries, support, or business opportunities</p>
+                <h1 class="page-title"><span data-l="ja">お問い合わせ</span><span data-l="en">Contact</span></h1>
+                <p class="page-subtitle"><span data-l="ja">アプリへのご意見・ご質問・不具合のご報告はこちらから。</span><span data-l="en">Questions, feedback or bug reports about our apps.</span></p>
             </div>
         </section>
 
         <section class="content-section">
             <div class="container">
                 <div class="contact-form-container" style="max-width: 600px; margin: 0 auto;">
-                    <h2 style="text-align: center; margin-bottom: 2rem;">Send Us a Message</h2>
+                    <p style="text-align:center;margin-bottom:2rem;color:var(--ink-2)"><span data-l="ja">不具合のご報告には、アプリ名・バージョン・端末の機種を添えてください。メール（<a href="mailto:query@funcra.app">query@funcra.app</a>）でも受け付けています。</span><span data-l="en">For bug reports, please include the app name, version and device model. You can also email <a href="mailto:query@funcra.app">query@funcra.app</a>.</span></p>
                     <form id="contactForm" class="contact-form" action="https://formspree.io/f/xjkejvzy" method="POST">
                         <div class="form-group">
-                            <label for="name">Name *</label>
+                            <label for="name"><span data-l="ja">お名前 *</span><span data-l="en">Name *</span></label>
                             <input type="text" id="name" name="name" required>
                         </div>
                         
                         <div class="form-group">
-                            <label for="email">Email *</label>
+                            <label for="email"><span data-l="ja">メールアドレス *</span><span data-l="en">Email *</span></label>
                             <input type="email" id="email" name="email" required>
                         </div>
                         
@@ -78,13 +59,13 @@
                         <input type="hidden" name="_next" value="https://funcra.app/contact.html?success=true">
                         
                         <div class="form-group">
-                            <label for="subject">Subject</label>
+                            <label for="subject"><span data-l="ja">件名</span><span data-l="en">Subject</span></label>
                             <input type="text" id="subject" name="subject">
                         </div>
                         
                         <div class="form-group">
-                            <label for="message">Message *</label>
-                            <textarea id="message" name="message" required placeholder="Please describe your inquiry or project details..."></textarea>
+                            <label for="message"><span data-l="ja">お問い合わせ内容 *</span><span data-l="en">Message *</span></label>
+                            <textarea id="message" name="message" required></textarea>
                         </div>
                         
                         <!-- Honeypot field - hidden from users but visible to bots -->
@@ -93,35 +74,41 @@
                             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                         </div>
                         
-                        <button type="submit" class="submit-btn">Send Message</button>
+                        <button type="submit" class="submit-btn"><span data-l="ja">送信する</span><span data-l="en">Send</span></button>
                     </form>
                 </div>
             </div>
         </section>
     </main>
 
+    <!-- @footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section footer-brand">
-                    <h3>Funcra Tech</h3>
-                    <p>Professional app development services for modern platforms. Based in Japan.</p>
+            <div class="footer-grid">
+                <div>
+                    <a class="brand" href="index.html"><img src="favicon.svg" alt=""><span>Funcra</span></a>
+                    <p><span data-l="ja">日本で、毎日に役立つ小さなアプリをつくっています。</span><span data-l="en">Small, useful apps, made in Japan.</span></p>
                 </div>
-                <div class="footer-section footer-links">
-                    <h4>Links</h4>
+                <div>
+                    <h4><span data-l="ja">アプリ</span><span data-l="en">Apps</span></h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                        <li><a href="privacy.html">Privacy Policy</a></li>
-                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="pitasho/"><span data-l="ja">ピタ証</span><span data-l="en">PitaSho</span></a></li>
+                        <li><a href="wayleaf/"><span data-l="ja">あしあとの栞</span><span data-l="en">Wayleaf</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Funcra</h4>
+                    <ul>
+                        <li><a href="contact.html"><span data-l="ja">お問い合わせ</span><span data-l="en">Contact</span></a></li>
+                        <li><a href="privacy.html"><span data-l="ja">プライバシーポリシー</span><span data-l="en">Privacy Policy</span></a></li>
+                        <li><a href="terms.html"><span data-l="ja">利用規約</span><span data-l="en">Terms of Service</span></a></li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025–2026 Funcra Tech. All rights reserved.</p>
-            </div>
+            <p class="footer-bottom">&copy; 2025–<span data-year>2026</span> Funcra Tech</p>
         </div>
     </footer>
+    <!-- /@footer -->
 
     <script src="script.js"></script>
 </body>
