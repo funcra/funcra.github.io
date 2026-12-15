@@ -28,6 +28,10 @@ body {
 }
 img { max-width: 100%; display: block; }
 
+/* Chinese sections (PitaSho support and privacy) use Chinese fonts, not Japanese glyph shapes. */
+:lang(zh-Hans) { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+:lang(zh-Hant) { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+
 /* Proportional kana and punctuation for large text only; body text keeps full-width punctuation spacing. */
 h1, h2, h3, .btn, .pill, .tag, .nav-link, .brand { font-feature-settings: "palt"; }
 

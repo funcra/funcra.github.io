@@ -32,7 +32,7 @@ LANG_BOOT = (
     "<script>(function(){var d=document.documentElement,l;"
     "try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('funcra-lang')}catch(e){}"
     "if(l!=='en'){l='ja'}"
-    "d.setAttribute('data-lang',l);d.classList.add('js')})();</script>"
+    "d.setAttribute('data-lang',l);if(d.getAttribute('lang')==='ja'||d.getAttribute('lang')==='en'){d.setAttribute('lang',l)}d.classList.add('js')})();</script>"
 )
 
 
