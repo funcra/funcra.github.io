@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('funcra-lang')}catch(e){}if(l!=='en'){l='ja'}d.setAttribute('data-lang',l);if(d.getAttribute('lang')==='ja'||d.getAttribute('lang')==='en'){d.setAttribute('lang',l)}d.classList.add('js')})();</script>
     <style>html[data-lang="ja"] [data-l="en"],html[data-lang="en"] [data-l="ja"]{display:none!important}</style>
-    <link rel="stylesheet" href="../styles.css?v=889d4d30">
+    <link rel="stylesheet" href="../styles.css?v=338138f0">
     <link rel="canonical" href="https://www.funcra.app/wayleaf/support.html">
     <meta property="og:site_name" content="Funcra">
     <meta property="og:type" content="website">
@@ -57,7 +57,7 @@
                 <section id="ja" lang="ja">
                 <h2>あしあとの栞 サポート</h2>
                 <p>「あしあとの栞」は、バイク・車・徒歩などでの移動を記録して、地図の上の道のりや立ち寄った場所をあとから振り返れるアプリです。記録はすべてiPhoneの中に保存され、当方のサーバーに送信されることはありません。</p>
-                <p><strong>対応環境:</strong> iOS 18以降のiPhone</p>
+                <p><strong>対応環境:</strong> iOS 18以降のiPhone、iPadOS 18以降のiPad</p>
                 <h3>よくある質問</h3>
                 <h4>Q. 画面を消しても記録されますか？</h4>
                 <p>はい。記録中はバックグラウンドで位置情報を使い続けます。最初に位置情報の利用を「アプリの使用中は許可」にしてください。記録中はロック画面とダイナミックアイランドに経過時間と距離が表示されます。</p>
@@ -66,7 +66,7 @@
                 <h4>Q. 自宅の場所を記録や書き出しに残したくない</h4>
                 <p>「設定」→「プライバシーゾーン」→「現在地に設定」で自宅周辺を登録できます。その範囲の停車地点は「自宅」と表示され、GPX の書き出しからは記録点が除かれます。</p>
                 <h4>Q. 地名を外部に送りたくない</h4>
-                <p>「設定」→「地名を調べる」をオフにしてください。停車地点の座標がAppleに送られなくなります（地名は表示されなくなります）。</p>
+                <p>「設定」→「地名を調べる」をオフにしてください。停車地点と、移動の出発地点・最も遠い地点の座標がAppleに送られなくなります（新しい地名と、地名を使ったタイトルは表示されなくなります）。</p>
                 <h4>Q. 機種変更のときは？</h4>
                 <p>iCloudバックアップやパソコンへのバックアップから新しいiPhoneを復元すると、記録も引き継がれます。また「設定」→「すべての記録を書き出す（JSON）」で保存したファイルを、新しいiPhoneの「書き出したファイルから復元…」で読み込むこともできます。</p>
                 <h4>Q. ショートカットやアクションボタンで操作したい</h4>
@@ -86,7 +86,7 @@
                 <section id="en" lang="en">
                 <h2>Wayleaf Support</h2>
                 <p>Wayleaf (あしあとの栞) records your trips by motorcycle, car or on foot, so you can look back at the route on a map and the places you stopped. Everything is stored on your iPhone and never sent to our servers.</p>
-                <p><strong>Requirements:</strong> iPhone with iOS 18 or later</p>
+                <p><strong>Requirements:</strong> iPhone with iOS 18 or later, or iPad with iPadOS 18 or later</p>
                 <h3>FAQ</h3>
                 <h4>Does it keep recording with the screen off?</h4>
                 <p>Yes. While recording, the App keeps using location in the background. Allow location access “While Using the App” the first time. During a recording, elapsed time and distance are shown on the Lock Screen and in the Dynamic Island.</p>
@@ -95,7 +95,7 @@
                 <h4>I don't want my home in my trips or exports</h4>
                 <p>Settings → Privacy Zone → “Set at Current Location” marks the area around your home. Stops inside it are shown as “Home”, and its track points are left out of GPX exports.</p>
                 <h4>I don't want to send place lookups anywhere</h4>
-                <p>Turn off Settings → “Look Up Place Names”. Stop coordinates are then not sent to Apple (place names won't be shown).</p>
+                <p>Turn off Settings → “Look Up Place Names”. The coordinates of stops and of each trip's start and farthest points are then not sent to Apple (new place names and place-based titles won't be shown).</p>
                 <h4>Moving to a new iPhone</h4>
                 <p>Restoring your new iPhone from an iCloud or computer backup brings your trips with it. You can also save a file with Settings → “Export All Rides (JSON)” and load it on the new iPhone with “Restore from Export…”.</p>
                 <h4>Can I use Shortcuts or the Action button?</h4>

@@ -98,6 +98,13 @@ html[data-lang="en"] .lang-switch [data-set="en"] { background: var(--ink); colo
 .section.alt .btn-ghost { background: var(--paper); border: 1px solid var(--line); }
 .section.alt .btn-ghost:hover { background: #fbfaf7; }
 
+/* App Store QR code: for visitors on a computer, so hidden on phones and tablets. */
+.store-qr { display: flex; align-items: center; gap: 14px; color: var(--ink-3); font-size: .8rem; font-weight: 600; line-height: 1.5; }
+.store-qr img { width: 112px; height: 112px; border: 1px solid var(--line); border-radius: 12px; }
+.app-card .store-qr { margin-top: 22px; }
+.app-hero .store-qr { flex-direction: column; gap: 10px; text-align: center; }
+.app-hero .store-qr img { width: 136px; height: 136px; }
+
 /* ---------- Home: hero ---------- */
 .hero { padding: 96px 0 72px; text-align: center; }
 .eyebrow { color: var(--ink-3); font-size: .85rem; letter-spacing: .18em; font-weight: 600; text-transform: uppercase; }
@@ -160,7 +167,7 @@ html[data-lang="en"] .lang-switch [data-set="en"] { background: var(--ink); colo
 
 /* ---------- App page ---------- */
 .app-hero { padding: 72px 0 40px; }
-.app-hero-inner { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+.app-hero-inner { display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; }
 .app-hero .app-icon { width: 128px; height: 128px; }
 .app-hero h1 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); line-height: 1.25; }
 .app-hero .app-en { color: var(--ink-3); font-weight: 600; margin-top: 4px; }
@@ -291,6 +298,9 @@ html[data-lang="en"] .lang-switch [data-set="en"] { background: var(--ink); colo
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 860px), (hover: none) and (pointer: coarse) {
+    .store-qr { display: none; }
+}
 @media (max-width: 860px) {
     .app-card { grid-template-columns: 1fr; padding: 32px 24px; gap: 28px; }
     .app-card .shots img:nth-child(2) { transform: none; }

@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('funcra-lang')}catch(e){}if(l!=='en'){l='ja'}d.setAttribute('data-lang',l);if(d.getAttribute('lang')==='ja'||d.getAttribute('lang')==='en'){d.setAttribute('lang',l)}d.classList.add('js')})();</script>
     <style>html[data-lang="ja"] [data-l="en"],html[data-lang="en"] [data-l="ja"]{display:none!important}</style>
-    <link rel="stylesheet" href="../styles.css?v=889d4d30">
+    <link rel="stylesheet" href="../styles.css?v=338138f0">
     <link rel="canonical" href="https://www.funcra.app/wayleaf/privacy.html">
     <meta property="og:site_name" content="Funcra">
     <meta property="og:type" content="website">
@@ -47,7 +47,7 @@
         <section class="page-header">
             <div class="container">
                 <h1 class="page-title">プライバシーポリシー</h1>
-                <p class="page-subtitle">最終更新日: 2026年11月20日 / Last updated: 20 November 2026</p>
+                <p class="page-subtitle">最終更新日: 2026年12月15日 / Last updated: 15 December 2026</p>
                 <p class="page-subtitle"><a href="#ja">日本語</a> ・ <a href="#en">English</a></p>
             </div>
         </section>
@@ -63,7 +63,7 @@
                 <h3>2. 位置情報の利用</h3>
                 <ul>
                     <li>位置情報は、お客様が記録を開始してから終了するまでの間だけ使用します。画面を消したりほかのアプリを使っている間も記録を続けるため、バックグラウンドで位置情報を使用します。</li>
-                    <li>記録していないときは、位置情報を使用しません。</li>
+                    <li>記録していないときは、位置情報を使用しません。ただし、「設定」でプライバシーゾーンを現在地に設定するときは、その操作のときに一度だけ現在地を取得します。</li>
                     <li>「プライバシーゾーン」（自宅周辺など）を設定すると、その範囲の停車地点は「自宅」と表示され、GPX の書き出しからその範囲の記録点が除かれます。</li>
                 </ul>
                 <h3>3. 端末内に保存される情報</h3>
@@ -74,14 +74,15 @@
                     <li><strong>削除</strong>：「設定」→「すべてのデータを削除」でいつでもすべて削除できます。本アプリを削除した場合も端末内のデータは削除されます。</li>
                 </ul>
                 <h3>4. 外部への通信</h3>
-                <p>本アプリが外部と通信するのは次の2つの場合だけです。いずれもAppleのサービスで、当方がデータを受け取ることはありません。</p>
+                <p>本アプリ自身が外部と通信するのは次の2つの場合だけです。いずれもAppleのサービスで、当方がデータを受け取ることはありません。</p>
                 <ul>
-                    <li><strong>地名の取得（Apple）</strong>：停車地点の地名を表示するため、その地点の座標をAppleのジオコーディングサービスに送ります。「設定」→「地名を調べる」をオフにすると送信しません。</li>
+                    <li><strong>地名の取得（Apple）</strong>：停車地点の地名の表示とタイトルの自動作成のため、停車地点と、移動の出発地点・最も遠い地点の座標をAppleのジオコーディングサービスに送ります。「設定」→「地名を調べる」をオフにすると送信しません。バージョン1.0.2以降は、プライバシーゾーン内の地点を送信しません。</li>
                     <li><strong>地図の表示（Apple マップ）</strong>：地図はAppleのMapKitで表示され、表示中の範囲の地図データをAppleから取得します。</li>
                 </ul>
                 <p>Appleによる情報の取り扱いは<a href="https://www.apple.com/jp/legal/privacy/" target="_blank" rel="noopener noreferrer">Appleのプライバシーポリシー</a>をご覧ください。</p>
                 <h3>5. 書き出し・共有</h3>
                 <p>GPX・JSON などへの書き出しは、お客様が操作したときだけ行われ、iOS の共有画面で選んだ先（ファイル、AirDrop など）にのみ渡されます。</p>
+                <p>バージョン1.0.2以降では、お客様が操作したときに、移動の経路や停車地点をGoogle マップやApple マップで開けます。このとき、その地点の座標が開いた先のアプリまたはウェブサイトに渡されます（プライバシーゾーン内の地点は渡しません）。渡した後の取り扱いは、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google</a>またはAppleのプライバシーポリシーに従います。</p>
                 <h3>6. 通知</h3>
                 <p>記録を終え忘れたときのお知らせは、端末の中で作成されるローカル通知です。外部のサーバーは使用しません。</p>
                 <h3>7. 子どものプライバシー</h3>
@@ -105,7 +106,7 @@
                 <h3>2. Location</h3>
                 <ul>
                     <li>Location is used only between the moment you start a recording and the moment you end it. It is used in the background so recording continues while the screen is off or you use other apps.</li>
-                    <li>When you are not recording, the App does not use your location.</li>
+                    <li>When you are not recording, the App does not use your location, except for a one-time fix when you set the Privacy Zone to your current location in Settings.</li>
                     <li>If you set a Privacy Zone (e.g. around your home), stops inside it are shown as "Home" and its track points are left out of GPX exports.</li>
                 </ul>
                 <h3>3. Data stored on your device</h3>
@@ -116,14 +117,15 @@
                     <li><strong>Deletion</strong>: Settings → "Delete All Data" deletes everything at any time. Deleting the App also deletes its data from the device.</li>
                 </ul>
                 <h3>4. Network connections</h3>
-                <p>The App connects to the internet only in these two cases. Both are Apple services; we receive no data.</p>
+                <p>The App itself connects to the internet only in these two cases. Both are Apple services; we receive no data.</p>
                 <ul>
-                    <li><strong>Place names (Apple)</strong>: to show the name of a stop, its coordinates are sent to Apple's geocoding service. Turn off Settings → "Look Up Place Names" to stop this.</li>
+                    <li><strong>Place names (Apple)</strong>: to name your stops and title your trips, the coordinates of the stops and of each trip's start and farthest points are sent to Apple's geocoding service. Turn off Settings → "Look Up Place Names" to stop this. From version 1.0.2, nothing inside the Privacy Zone is sent.</li>
                     <li><strong>Maps (Apple Maps)</strong>: maps are shown with Apple's MapKit, which downloads map data for the area on screen from Apple.</li>
                 </ul>
                 <p>For how Apple handles information, see <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>.</p>
                 <h3>5. Export and sharing</h3>
                 <p>GPX and JSON exports are created only when you ask for them, and go only where you send them with the iOS share sheet (Files, AirDrop, etc.).</p>
+                <p>From version 1.0.2, you can open a trip's route or a stop in Google Maps or Apple Maps. When you do, the coordinates of those places are passed to the app or website that opens (nothing inside the Privacy Zone is passed). What happens to them there is covered by the privacy policy of <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google</a> or Apple.</p>
                 <h3>6. Notifications</h3>
                 <p>The reminder when you forget to end a recording is a local notification created on your device. No push server is used.</p>
                 <h3>7. Children's privacy</h3>
