@@ -6,6 +6,7 @@ import Foundation
 let apps = [
     ("pitasho", "https://apps.apple.com/jp/app/id6835359271"),
     ("wayleaf", "https://apps.apple.com/jp/app/id6837157970"),
+    ("sepialeaf", "https://apps.apple.com/jp/app/id6843606737"),
 ]
 let quiet = 4  // blank modules around the code, required by the QR standard
 

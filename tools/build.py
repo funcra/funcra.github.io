@@ -22,10 +22,11 @@ SITE = "https://www.funcra.app"
 APPS = [
     {"slug": "pitasho", "ja": "ピタ証", "en": "PitaSho"},
     {"slug": "wayleaf", "ja": "あしあとの栞", "en": "Wayleaf"},
+    {"slug": "sepialeaf", "ja": "おもかげの栞", "en": "Sepialeaf"},
 ]
 
 # Pages not linked from the site (apps not released yet) are still built but left out of the sitemap.
-HIDDEN_DIRS = {"yorimichi", "shodoleaf", "myshobai", "sepialeaf"}
+HIDDEN_DIRS = {"yorimichi", "shodoleaf", "myshobai"}
 
 # Japanese is the main language; English only when chosen with the switch or ?lang=en.
 LANG_BOOT = (
