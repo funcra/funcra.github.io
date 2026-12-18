@@ -26,7 +26,7 @@ APPS = [
 ]
 
 # Pages not linked from the site (apps not released yet) are still built but left out of the sitemap.
-HIDDEN_DIRS = {"yorimichi", "shodoleaf", "myshobai"}
+HIDDEN_DIRS = {"yorimichi", "shodoleaf", "myshobai", "suguremocon"}
 
 # Japanese is the main language; English only when chosen with the switch or ?lang=en.
 LANG_BOOT = (
