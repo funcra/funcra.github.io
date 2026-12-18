@@ -56,7 +56,9 @@ def head(p: str, noindex: bool, url: str, title: str, desc: str, image: str) -> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no">
     <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="{p}favicon.ico" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="{p}favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="{p}icon-192.png">
     <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
     {LANG_BOOT}
     {LANG_STYLE}

@@ -12,6 +12,7 @@ Funcra の公式サイトです。App Store で公開中のアプリを紹介す
 - `styles.css`、`script.js`：全ページ共通。`data-l="ja"` / `data-l="en"` の要素を、選んだ言語に応じて表示します
 - `tools/build.py`：共通の head（canonical・OGP・Twitterカードを含む）・ヘッダー・フッターを全ページに書き込み、更新日つきの `sitemap.xml` を作ります。`<!-- @head -->` などの目印の間はスクリプトが生成するため、直接編集しないでください
 - `tools/structured_data.py`：トップ・私たちの想い・各アプリのページに構造化データ（JSON-LD）を書き込みます
+- `tools/icons.swift`：`favicon.svg` と同じマークで `apple-touch-icon.png`・`icon-192.png`・`favicon.ico` を作ります（`swift tools/icons.swift`）。使い方は `logo-guidelines.md`
 - `tools/og/make.sh`：SNS などで共有したときに表示される画像（1200×630px の `og.png`）を作ります
 - `llms.txt`：AI 向けのサイトの概要
 

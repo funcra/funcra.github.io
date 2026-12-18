@@ -3,7 +3,9 @@
 ## サイトで使っているマーク
 
 - `favicon.svg`：Funcra のマーク（濃紺の角丸の正方形に白の「f」、右下にオレンジの点）。ファビコンとヘッダー・フッターのロゴに使用
-- `apple-touch-icon.png`：`favicon.svg` から作った 180×180px の PNG（iPhone のホーム画面用）
+- `apple-touch-icon.png`：180×180px の PNG（iPhone・iPad の Safari のタブ、お気に入り、ホーム画面用）。角を丸めず、透明部分なしで塗りつぶす（iOS が自分で角を丸め、透明部分は黒になるため）
+- `favicon.ico`（16・32・48px）、`icon-192.png`：SVG のファビコンを使えないブラウザ（Android の Chrome、アプリ内ブラウザなど）用
+- PNG と ICO は `swift tools/icons.swift` で作る（`favicon.svg` と同じ形を描く）。マークを変えたら両方を直して、作り直す
 
 ヘッダーとフッターでは、マークの右に「Funcra」の文字を並べます。
 
