@@ -157,8 +157,7 @@ html[data-lang="en"] .lang-switch [data-set="en"] { background: var(--ink); colo
 /* ---------- Principles ---------- */
 .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .principle { background: var(--paper-2); border-radius: var(--radius); padding: 32px 28px; }
-.principle .num { font-size: .8rem; font-weight: 700; color: var(--accent); letter-spacing: .1em; }
-.principle h3 { font-size: 1.15rem; margin: 8px 0 10px; }
+.principle h3 { font-size: 1.15rem; margin: 0 0 10px; }
 .principle p { color: var(--ink-2); font-size: .95rem; }
 
 .about { max-width: 720px; margin: 0 auto; text-align: center; color: var(--ink-2); }
@@ -194,16 +193,11 @@ html[data-lang="en"] .lang-switch [data-set="en"] { background: var(--ink); colo
 .step h3 { font-size: 1.05rem; margin-bottom: 6px; }
 .step p { color: var(--ink-2); font-size: .93rem; }
 
-.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.feature { border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 30px 26px; background: var(--paper); }
-.feature h3 { font-size: 1.15rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
-.feature h3 .ico {
-    display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
-    background: var(--paper-2); font-size: 1.05rem;
-}
-.feature ul { list-style: none; }
-.feature li { position: relative; padding-left: 18px; color: var(--ink-2); font-size: .95rem; margin: 6px 0; }
-.feature li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .7; }
+.features { border-top: 1px solid var(--line); }
+.feature { display: grid; grid-template-columns: 1fr 2fr; gap: 12px 48px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+.feature h3 { font-size: 1.15rem; line-height: 1.5; word-break: auto-phrase; }
+.feature p { color: var(--ink-2); }
+.feature p + p { margin-top: 12px; }
 
 .spec-table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: var(--radius); overflow: hidden; }
 .spec-table th, .spec-table td { text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: .95rem; }
@@ -305,7 +299,7 @@ html[data-lang="en"] .lang-switch [data-set="en"] { background: var(--ink); colo
     .app-card { grid-template-columns: 1fr; padding: 32px 24px; gap: 28px; }
     .app-card .shots img:nth-child(2) { transform: none; }
     .principles, .steps, .link-cards { grid-template-columns: 1fr; }
-    .features { grid-template-columns: 1fr; }
+    .feature { grid-template-columns: 1fr; padding: 26px 0; }
     .privacy-band { grid-template-columns: 1fr; padding: 36px 26px; gap: 20px; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .footer-grid > :first-child { grid-column: 1 / -1; }

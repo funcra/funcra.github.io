@@ -109,7 +109,7 @@ def footer(p: str) -> str:
             <div class="footer-grid">
                 <div>
                     <a class="brand" href="{p}index.html"><img src="{p}favicon.svg" alt=""><span>Funcra</span></a>
-                    <p>{t("日本で、毎日に役立つ小さなアプリをつくっています。", "Small, useful apps, made in Japan.")}</p>
+                    <p>{t("日本でiPhone・iPadのアプリをつくっています。", "We make iPhone and iPad apps in Japan.")}</p>
                 </div>
                 <div>
                     <h4>{t("アプリ", "Apps")}</h4>
